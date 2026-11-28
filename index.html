@@ -13,9 +13,14 @@
     body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
     a{color:inherit;text-decoration:none}
     .container{width:min(1160px,calc(100% - 40px));margin:auto}
-    .topbar{background:#111;color:#eee;font-size:13px}
-    .topbar .container{display:flex;justify-content:space-between;gap:18px;padding:9px 0;flex-wrap:wrap}
-    .topbar a{color:#fff}
+    .topbar{background:linear-gradient(90deg,#080808,#18130b 50%,#080808);color:#f8e6b8;font-size:13px;position:relative;overflow:hidden}
+    .topbar:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 22%,#ffffff24 48%,transparent 72%);transform:translateX(-130%);animation:goldSweep 7s ease-in-out infinite;pointer-events:none}
+    @keyframes goldSweep{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+    .topbar .container{display:flex;justify-content:space-between;gap:18px;padding:9px 0;flex-wrap:wrap;position:relative;z-index:1}
+    .topbar .container span{font-weight:800;letter-spacing:.2px;background:linear-gradient(100deg,#fff6cf 0%,#d9a441 20%,#fffbe8 40%,#b97a1d 60%,#ffe9a3 80%,#fff8dd 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:goldShine 6s linear infinite;filter:drop-shadow(0 1px 0 #000a)}
+    @keyframes goldShine{to{background-position:220% 0}}
+    .topbar a{color:inherit}
+    .topbar a:hover{filter:brightness(1.25)}
     header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid #eee}
     .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
     .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.5px;font-size:21px}
@@ -44,9 +49,15 @@
     .hero-note{display:flex;align-items:center;gap:12px;margin-top:38px;color:#d5c6c7;font-size:13px}
     .hero-note strong{color:white}
     .hero-logo{display:flex;justify-content:center;align-items:center;position:relative}
-    .logo-orbit{width:min(420px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffffff17 0,#ffffff08 52%,transparent 70%);border:1px solid #ffffff20}
+    .logo-orbit{width:min(420px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffffff17 0,#ffffff08 52%,transparent 70%);border:1px solid #ffffff20;position:relative;animation:orbitFloat 6s ease-in-out infinite}
+    .logo-orbit:before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid #ffffff35;box-shadow:0 0 0 1px #ffffff10,0 0 38px #e3152255;animation:orbitPulse 4s ease-in-out infinite}
+    @keyframes orbitFloat{50%{transform:translateY(-10px) rotate(2deg)}}
+    @keyframes orbitPulse{50%{transform:scale(1.06);opacity:.55}}
     .hero-logo img{width:88%;max-height:390px;object-fit:contain;filter:drop-shadow(0 18px 25px #0008)}
-    .floating-tag{position:absolute;right:0;bottom:45px;background:white;color:#222;border-radius:14px;padding:13px 17px;box-shadow:0 15px 35px #0004;font-size:12px;font-weight:800}
+    .floating-tag{position:absolute;right:0;bottom:45px;background:white;color:#222;border-radius:14px;padding:13px 17px;box-shadow:0 15px 35px #0004;font-size:12px;font-weight:800;animation:tagFloat 4s ease-in-out infinite}
+    @keyframes tagFloat{50%{transform:translateY(-6px)}}
+    .hero-grid>div,.section-head,.step{animation:fadeIn .7s ease both}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
     .floating-tag b{display:block;color:var(--red);font-size:17px}
     .trust{background:#fff;position:relative;margin-top:-1px}
     .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #eee;border-radius:18px;box-shadow:0 15px 45px #1515150b;transform:translateY(-28px);background:#fff}
@@ -102,9 +113,11 @@
     .contact-panel h3{font-size:22px;margin:0 0 8px}
     .contact-panel p{color:var(--muted);font-size:14px;margin:0 0 20px}
     .contact-buttons{display:flex;gap:10px;flex-wrap:wrap}
-    footer{background:#090909;color:#aaa;padding:22px 0;font-size:12px}
-    footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    footer{background:linear-gradient(90deg,#050505,#14100a 50%,#050505);color:#aaa;padding:22px 0;font-size:12px}
+    footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center}
     footer strong{color:white}
+    #ltv-credit{width:100%;text-align:center;margin:6px 0 0;font-size:12px;font-weight:900;letter-spacing:.4px;background:linear-gradient(100deg,#fff6cf 0%,#d9a441 20%,#fffbe8 40%,#b97a1d 60%,#ffe9a3 80%,#fff8dd 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #050505;paint-order:stroke fill;filter:drop-shadow(0 1px 1px #000);animation:goldShine 6s linear infinite}
+    #ltv-credit a{color:inherit;-webkit-text-fill-color:transparent}
     .wa-float{position:fixed;right:22px;bottom:22px;z-index:30;width:58px;height:58px;border-radius:50%;background:#20bd5a;color:white;display:grid;place-items:center;font-size:26px;box-shadow:0 10px 28px #0003}
     @media(max-width:850px){
       .links{display:none;position:absolute;left:20px;right:20px;top:72px;background:white;border:1px solid #eee;border-radius:15px;padding:18px;box-shadow:0 15px 35px #0002;flex-direction:column;align-items:stretch;gap:15px}
@@ -134,13 +147,17 @@
       .cta-box h2{font-size:28px}
       .contact-panel{padding:23px}
     }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .topbar:after,.topbar .container span,#ltv-credit,.logo-orbit,.logo-orbit:before,.floating-tag,.hero-grid>div,.section-head,.step{animation:none}
+    }
   </style>
 </head>
 <body>
   <div class="topbar">
     <div class="container">
-      <span>✉ <a href="mailto:ltravelingnt@gmail.com">ltravelingnt@gmail.com</a></span>
-      <span>☎ <a href="tel:+213779338884">0779 33 88 84</a> &nbsp;·&nbsp; Oudhias, Algérie</span>
+      <span>✉ <a href="mailto:ltravelingtnt@gmail.com">ltravelingtnt@gmail.com</a></span>
+      <span>☎ <a href="tel:+213779338884">0779 33 88 84</a> &nbsp;·&nbsp; Ouadhias, Algérie</span>
     </div>
   </div>
   <header>
@@ -254,8 +271,8 @@
         <div class="contact-grid">
           <div class="contact-info">
             <a class="contact-item" href="tel:+213779338884"><div class="service-icon">☎</div><div><small>Téléphone</small><strong>0779 33 88 84</strong></div></a>
-            <a class="contact-item" href="mailto:ltravelingnt@gmail.com"><div class="service-icon">✉</div><div><small>E-mail</small><strong>ltravelingnt@gmail.com</strong></div></a>
-            <div class="contact-item"><div class="service-icon">⌖</div><div><small>Adresse</small><strong>Route nationale n°30, Oudhias, Algérie, 15049</strong></div></div>
+            <a class="contact-item" href="mailto:ltravelingtnt@gmail.com"><div class="service-icon">✉</div><div><small>E-mail</small><strong>ltravelingtnt@gmail.com</strong></div></a>
+            <div class="contact-item"><div class="service-icon">⌖</div><div><small>Adresse</small><strong>Route nationale n°30, Ouadhias, Algérie, 15049</strong></div></div>
           </div>
           <div class="contact-panel">
             <h3>Comment pouvons-nous vous aider ?</h3>
@@ -263,14 +280,14 @@
             <div class="contact-buttons">
               <a class="btn btn-red" href="https://wa.me/213779338884" target="_blank" rel="noopener">WhatsApp ↗</a>
               <a class="btn btn-light" href="https://web.facebook.com/profile.php?id=61566413647623" target="_blank" rel="noopener">Facebook ↗</a>
-              <a class="btn btn-light" href="mailto:ltravelingnt@gmail.com">E-mail ↗</a>
+              <a class="btn btn-light" href="mailto:ltravelingtnt@gmail.com">E-mail ↗</a>
             </div>
           </div>
         </div>
       </div>
     </section>
   </main>
-  <footer><div class="container"><span>© <span id="year"></span> <strong>L - Traveling</strong>. Tous droits réservés.</span><span>Votre voyage commence ici.</span><p id="ltv-credit" style="width:100%;text-align:center;margin:6px 0 0;font-size:12px">created by <a href="https://massify-business.pages.dev/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">massify business</a></p></div></footer>
+  <footer><div class="container"><span>© <span id="year"></span> <strong>L - Traveling</strong>. Tous droits réservés.</span><span>Votre voyage commence ici.</span><p id="ltv-credit">created by <a href="https://massify-business.pages.dev/" target="_blank" rel="noopener">massify business</a></p></div></footer>
   <a class="wa-float" href="https://wa.me/213779338884" target="_blank" rel="noopener" aria-label="Contacter L - Traveling sur WhatsApp">✆</a>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
