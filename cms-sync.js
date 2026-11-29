@@ -12,6 +12,25 @@
   };
   var REST = CFG.url + '/rest/v1/';
 
+  if (!document.getElementById('ltv-price-style')) {
+    var priceStyle = document.createElement('style');
+    priceStyle.id = 'ltv-price-style';
+    priceStyle.textContent = `
+      .ltv-prices{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0 6px}
+      .ltv-price-old{font-size:14px;color:#8c8c8c;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#c50916}
+      .ltv-price-new{font-size:22px;font-weight:900;color:#fff;background:linear-gradient(100deg,#fff6cf,#d9a441,#fffbe8,#b97a1d);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ltvPricePulse 1.8s ease-in-out infinite,ltvGoldSlide 5s linear infinite;filter:drop-shadow(0 0 8px #d9a44199)}
+      @keyframes ltvPricePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(1.045)}}
+      @keyframes ltvGoldSlide{to{background-position:220% 0}}
+      .ltv-price-note{font-size:12px;color:#c50916;font-weight:700;line-height:1.45}
+      .ltv-details{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:5px;font-size:13px;color:#444}
+      .ltv-details li{padding-left:18px;position:relative}
+      .ltv-details li:before{content:'✓';position:absolute;left:0;color:#c50916;font-weight:900}
+      .ltv-cat{display:inline-block;margin-top:8px;color:#c50916;font-weight:800;font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+      @media(prefers-reduced-motion:reduce){.ltv-price-new{animation:none}}
+    `;
+    document.head.appendChild(priceStyle);
+  }
+
   function esc(v) {
     return String(v == null ? '' : v)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -162,8 +181,26 @@
       var art = document.createElement('article');
       art.className = 'service-card';
       art.setAttribute('data-ltv-dynamic', '1');
+      var details = '';
+      if (s.details) {
+        details = '<ul class="ltv-details">' + String(s.details).split('\n').map(function (line) {
+          var t = line.trim();
+          return t ? '<li>' + esc(t) + '</li>' : '';
+        }).filter(Boolean).join('') + '</ul>';
+      }
+      var prices = '';
+      if (s.old_price || s.new_price) {
+        prices = '<div class="ltv-prices">' +
+          (s.old_price ? '<span class="ltv-price-old">' + esc(s.old_price) + '</span>' : '') +
+          (s.new_price ? '<span class="ltv-price-new">' + esc(s.new_price) + '</span>' : '') +
+          '</div>' +
+          (s.price_note ? '<div class="ltv-price-note">' + md(s.price_note) + '</div>' : '');
+      }
       art.innerHTML = '<div class="service-icon">' + (s.icon_url ? '<img src="' + esc(s.icon_url) + '" alt="" style="width:32px;height:32px;object-fit:contain">' : '✦') + '</div>' +
-        '<h3>' + esc(s.name) + '</h3><p>' + md(s.description) + '</p>' +
+        '<h3>' + esc(s.name) + '</h3>' +
+        (s.description ? '<p>' + md(s.description) + '</p>' : '') +
+        (s.category ? '<span class="ltv-cat">' + esc(s.category) + '</span>' : '') +
+        details + prices +
         (s.cta_label ? '<a class="more" href="' + esc(s.cta_url || '#contact') + '" target="_blank" rel="noopener">' + esc(s.cta_label) + ' →</a>' : '');
       grid.appendChild(art);
     });
