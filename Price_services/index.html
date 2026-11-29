@@ -25,7 +25,13 @@
     .brand small{display:block;color:var(--red);font-size:10px;letter-spacing:2px;margin-top:4px}
     .nav a.btn{display:inline-flex;align-items:center;border-radius:999px;padding:12px 19px;font-weight:800;font-size:14px;text-decoration:none}
     .btn-red{background:var(--red);color:#fff;box-shadow:0 9px 22px #c5091629}
-    .btn-gold{background:linear-gradient(100deg,#fff6cf,#d9a441,#fffbe8,#b97a1d);background-size:220% 100%;color:#2a1608;border:1px solid var(--gold);animation:shine 5s linear infinite}
+    .btn-premium{position:relative;display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:15px 22px 15px 18px;text-decoration:none;font-weight:900;font-size:14px;letter-spacing:.2px;color:#2a1608;background:linear-gradient(135deg,#fff4cf 0%,#d9a441 24%,#f8e3a6 48%,#b97a1d 74%,#ffe9a3 100%);border:1px solid #f6dda0;box-shadow:inset 0 1px 0 #fff9e6,inset 0 -1px 0 #9a6516,0 14px 30px #d9a44138;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+    .btn-premium:after{content:"";position:absolute;top:-40%;left:-60%;width:45%;height:180%;background:linear-gradient(90deg,transparent,#ffffff9c,transparent);transform:rotate(22deg);transition:left .55s ease;pointer-events:none}
+    .btn-premium:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff9e6,inset 0 -1px 0 #9a6516,0 20px 38px #d9a44155}
+    .btn-premium:hover:after{left:130%}
+    .btn-premium .btn-icon{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #9a651655;background:#ffffff70;font-size:14px;line-height:1;box-shadow:inset 0 1px 0 #fff}
+    .btn-premium.btn-dark{color:#fff6d8;background:linear-gradient(135deg,#4a070b,#980b14 55%,#5e080d);border-color:#d9a44188;box-shadow:inset 0 1px 0 #ffffff24,0 14px 30px #8d0c1640}
+    .btn-premium.btn-dark .btn-icon{border-color:#d9a44166;background:#ffffff18;color:#ffe9a3}
     .hero{background:linear-gradient(115deg,#100d0e,#241012 54%,#780b12);color:#fff;padding:70px 0 100px;position:relative;overflow:hidden}
     .hero:before{content:"";position:absolute;width:620px;height:620px;border:1px solid #ffffff16;border-radius:50%;right:-120px;top:-220px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}
     .hero .container{position:relative;z-index:1}
@@ -46,18 +52,20 @@
     .subtitle{color:#666;font-size:14px;margin:0 0 12px}
     .prices{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:14px 0 8px;padding:12px 0;border-top:1px dashed #eee;border-bottom:1px dashed #eee}
     .old{font-size:15px;color:#8c8c8c;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--red)}
-    .new{font-size:26px;font-weight:900;background:linear-gradient(100deg,#fff6cf,#d9a441,#fffbe8,#b97a1d);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:pulse 1.8s ease-in-out infinite,shine 5s linear infinite;filter:drop-shadow(0 0 8px #d9a44199)}
-    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(1.05)}}
+    .new{font-size:26px;font-weight:900;background:linear-gradient(135deg,#b97a1d,#f5dfa0 52%,#d9a441 78%,#8a5a12);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gold-glow 2.8s ease-in-out infinite}
+    @keyframes gold-glow{0%,100%{filter:drop-shadow(0 0 0 #d9a44100) brightness(1)}50%{filter:drop-shadow(0 0 11px #d9a441aa) brightness(1.16)}}
     .note{font-size:12px;color:var(--red);font-weight:700;line-height:1.5}
     ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
     li{padding-left:22px;position:relative;font-size:14px;color:#444}
     li:before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:900}
-    .cta{display:inline-flex;margin-top:20px;border-radius:999px;padding:12px 18px;font-weight:800;font-size:13px;text-decoration:none}
+    .cta{display:inline-flex;margin-top:20px;text-decoration:none}
+    .cta.btn-premium{padding:12px 14px 12px 16px;font-size:13px;gap:10px}
+    .cta.btn-premium .btn-icon{width:26px;height:26px;font-size:12px}
     .info{margin-top:34px;background:#fff;border:1px solid #eee;border-radius:18px;padding:22px;color:#555;font-size:14px;line-height:1.6}
     .info strong{color:var(--red)}
     footer{background:linear-gradient(90deg,#050505,#14100a 50%,#050505);color:#aaa;padding:24px 0;font-size:12px;text-align:center}
     footer .container{display:grid;gap:8px}
-    #ltv-credit{width:100%;text-align:center;font-size:12px;font-weight:900;letter-spacing:.4px;background:linear-gradient(100deg,#fff6cf,#d9a441,#fffbe8,#b97a1d,#ffe9a3);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #050505;paint-order:stroke fill;animation:shine 6s linear infinite}
+    #ltv-credit{width:100%;text-align:center;font-size:12px;font-weight:900;letter-spacing:.4px;background:linear-gradient(100deg,#fff6cf,#d9a441,#fffbe8,#b97a1d,#ffe9a3);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #050505;paint-order:stroke fill}
     #ltv-credit a{color:inherit;-webkit-text-fill-color:transparent}
     @media(max-width:900px){.grid{grid-template-columns:1fr}.nav>.btn{display:none}}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
@@ -84,10 +92,10 @@
     <div class="container">
       <div class="kicker">Traitement & rendez-vous</div>
       <h1>Tarifs de traitement et Rendez-vous visa</h1>
-      <p>Canada, Turquie, Pologne : préparation complète du dossier, réservations, telex billets et prise de rendez-vous. Les prix affichés sont mis à jour depuis l’administration L - Traveling.</p>
+      <p>Canada, Turquie, Pologne : préparation complète du dossier, réservations, telex billets et prise de rendez-vous. Un accompagnement clair, des tarifs transparents et un suivi à chaque étape.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#tarifs">Voir les tarifs ↓</a>
-        <a class="btn btn-red" href="https://wa.me/213779338884" target="_blank" rel="noopener">Réserver un rendez-vous ↗</a>
+        <a class="btn-premium" href="#tarifs"><span>Découvrir les tarifs</span><span class="btn-icon">↓</span></a>
+        <a class="btn-premium btn-dark" href="https://wa.me/213779338884" target="_blank" rel="noopener"><span>Réserver un créneau</span><span class="btn-icon">↗</span></a>
       </div>
     </div>
   </section>
@@ -96,8 +104,8 @@
     <div class="container">
       <div class="section-head">
         <div class="kicker">Nos offres visa</div>
-        <h2>Tarifs mis à jour</h2>
-        <p>L’ancien prix est barré, le nouveau prix clignote en doré. Modifiable à tout moment depuis l’APK admin, sans coder.</p>
+        <h2>Nos tarifs</h2>
+        <p>Canada, Turquie, Pologne : des prestations clairement détaillées pour avancer sereinement, du dossier au rendez-vous.</p>
       </div>
       <div class="grid" id="price-grid">
         <article class="card">
@@ -107,7 +115,7 @@
           <div class="prices"><span class="old">30 000 DZD</span><span class="new">25 000 DZD</span></div>
           <div class="note">Les paiements de frais de visa et biométrie ne sont pas inclus : 185 $ CAD.</div>
           <ul><li>Création de Clé IRCC</li><li>Téléversement de dossiers</li><li>Remplissage de tous les formulaires</li><li>Telex Billets</li><li>Réservations d’hôtel</li><li>Prise de rendez-vous</li></ul>
-          <a class="cta btn-gold" href="https://wa.me/213779338884" target="_blank" rel="noopener">Prendre rendez-vous ↗</a>
+          <a class="cta btn-premium" href="https://wa.me/213779338884" target="_blank" rel="noopener"><span>Prendre rendez-vous</span><span class="btn-icon">↗</span></a>
         </article>
         <article class="card">
           <span class="badge">Turquie</span>
@@ -116,7 +124,7 @@
           <div class="prices"><span class="old">9 000 DZD</span><span class="new">7 500 DZD</span></div>
           <div class="note">Traitement et prise de rendez-vous.</div>
           <ul><li>Remplissage de tous les formulaires</li><li>Telex Billets</li><li>Réservations d’hôtel</li><li>Prise de rendez-vous</li></ul>
-          <a class="cta btn-gold" href="https://wa.me/213779338884" target="_blank" rel="noopener">Prendre rendez-vous ↗</a>
+          <a class="cta btn-premium" href="https://wa.me/213779338884" target="_blank" rel="noopener"><span>Prendre rendez-vous</span><span class="btn-icon">↗</span></a>
         </article>
         <article class="card">
           <span class="badge">Pologne</span>
@@ -125,11 +133,11 @@
           <div class="prices"><span class="old">35 000 DZD</span><span class="new">30 000 DZD</span></div>
           <div class="note">Traitement et prise de rendez-vous.</div>
           <ul><li>Remplissage de tous les formulaires</li><li>Telex Billets</li><li>Réservations d’hôtel</li><li>Prise de rendez-vous</li></ul>
-          <a class="cta btn-gold" href="https://wa.me/213779338884" target="_blank" rel="noopener">Prendre rendez-vous ↗</a>
+          <a class="cta btn-premium" href="https://wa.me/213779338884" target="_blank" rel="noopener"><span>Prendre rendez-vous</span><span class="btn-icon">↗</span></a>
         </article>
       </div>
       <div class="info">
-        <strong>Les autres destinations et services seront ajoutés plus tard depuis l’administration, sans modification du code.</strong><br>
+        <strong>D’autres destinations et services seront prochainement disponibles.</strong><br>
         Pour toute question ou un rendez-vous : <a href="mailto:ltravelingtnt@gmail.com">ltravelingtnt@gmail.com</a> · <a href="tel:+213779338884">0779 33 88 84</a>.
       </div>
     </div>
@@ -160,7 +168,7 @@
       return '<article class="card"><span class="badge">'+esc(badge)+'</span><h3>'+esc(s.name)+'</h3>'+
         (s.description?'<p class="subtitle">'+esc(s.description)+'</p>':'')+prices+
         (s.price_note?'<div class="note">'+md(s.price_note)+'</div>':'')+details+
-        '<a class="cta btn-gold" href="'+esc(s.cta_url||'https://wa.me/213779338884')+'" target="_blank" rel="noopener">'+esc(s.cta_label||'Prendre rendez-vous')+' ↗</a></article>';
+        '<a class="cta btn-premium" href="'+esc(s.cta_url||'https://wa.me/213779338884')+'" target="_blank" rel="noopener"><span>'+esc(s.cta_label||'Prendre rendez-vous')+'</span><span class="btn-icon">↗</span></a></article>';
     }
     (async function(){
       try{
